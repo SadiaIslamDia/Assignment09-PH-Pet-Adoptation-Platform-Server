@@ -2,7 +2,7 @@
 
 Backend REST API for **HappyTails**, a full-stack pet adoption platform built with Node.js, Express, MongoDB Atlas, and Firebase Admin.
 
-- **Live API URL**: `https://your-happytails-server.vercel.app` *(update after deployment)*
+- **Live API URL**: `https://pet-adoptation-platform-server.vercel.app`
 
 ## Features
 - **Firebase-to-JWT Session Auth**: Verifies Firebase ID tokens via `firebase-admin` and issues `httpOnly` JWT cookies (`POST /api/auth/jwt`, `POST /api/auth/logout`, `GET /api/auth/me`).
