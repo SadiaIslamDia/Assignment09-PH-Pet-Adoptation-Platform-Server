@@ -1,6 +1,6 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const { getFirebaseAdmin } = require('../config/firebaseAdmin');
+const { getFirebaseAuth } = require('../config/firebaseAdmin');
 const verifyToken = require('../middleware/verifyToken');
 
 const router = express.Router();
@@ -31,8 +31,8 @@ router.post('/jwt', async (req, res, next) => {
       return res.status(400).json({ message: 'Firebase ID token is required' });
     }
 
-    const admin = getFirebaseAdmin();
-    const decodedFirebaseUser = await admin.auth().verifyIdToken(idToken);
+    const firebaseAuth = getFirebaseAuth();
+    const decodedFirebaseUser = await firebaseAuth.verifyIdToken(idToken);
 
     if (!decodedFirebaseUser?.email) {
       return res.status(400).json({ message: 'Firebase account must have an email' });
