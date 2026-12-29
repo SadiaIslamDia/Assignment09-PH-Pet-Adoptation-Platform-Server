@@ -4,6 +4,8 @@ const cookieParser = require('cookie-parser');
 const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const petRoutes = require('./routes/petRoutes');
+const requestRoutes = require('./routes/requestRoutes');
+const wishlistRoutes = require('./routes/wishlistRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -41,6 +43,8 @@ app.get('/api/health', async (req, res, next) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/pets', petRoutes);
+app.use('/api/requests', requestRoutes);
+app.use('/api/wishlist', wishlistRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
