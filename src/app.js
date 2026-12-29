@@ -31,6 +31,10 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+app.get('/', (req, res) => {
+  res.json({ message: 'HappyTails API is running' });
+});
+
 app.get('/api/health', async (req, res, next) => {
   try {
     const db = await connectDB();
