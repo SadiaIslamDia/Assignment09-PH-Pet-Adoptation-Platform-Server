@@ -1,12 +1,11 @@
-const { getApps, initializeApp, cert } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
+const admin = require('firebase-admin');
 
 function getFirebaseAuth() {
-  if (getApps().length === 0) {
+  if (admin.apps.length === 0) {
     if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
       const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-      initializeApp({
-        credential: cert(serviceAccount),
+      admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount),
       });
     } else {
       const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
@@ -23,8 +22,8 @@ function getFirebaseAuth() {
         );
       }
 
-      initializeApp({
-        credential: cert({
+      admin.initializeApp({
+        credential: admin.credential.cert({
           projectId,
           clientEmail,
           privateKey,
@@ -33,7 +32,7 @@ function getFirebaseAuth() {
     }
   }
 
-  return getAuth();
+  return admin.auth();
 }
 
 module.exports = { getFirebaseAuth };
